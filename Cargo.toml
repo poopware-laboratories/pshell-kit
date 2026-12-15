@@ -1,0 +1,12 @@
+[package]
+name = "pshell-kit"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "The Material 3 app toolkit of pShellMaterial"
+repository = "https://github.com/poopware-laboratories/pshell-kit"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+resvg = { version = "0.51", default-features = false }
+swash = "0.2"
