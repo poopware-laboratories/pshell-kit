@@ -1,6 +1,6 @@
 [package]
 name = "pshell-kit"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 description = "The Material 3 app toolkit of pShellMaterial"
@@ -10,3 +10,17 @@ repository = "https://github.com/poopware-laboratories/pshell-kit"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 resvg = { version = "0.51", default-features = false }
 swash = "0.2"
+serde_json = "1"
+libc = { version = "0.2", optional = true }
+wayland-client = { version = "0.31", optional = true }
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"], optional = true }
+kbvm = { version = "0.2", optional = true }
+
+[features]
+default = ["window"]
+# A window of its own on any Wayland desktop. pShellMaterial draws its apps itself and leaves it out.
+window = ["dep:libc", "dep:wayland-client", "dep:wayland-protocols", "dep:kbvm"]
+
+[[example]]
+name = "demo"
+required-features = ["window"]
